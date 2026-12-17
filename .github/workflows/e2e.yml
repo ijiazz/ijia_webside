@@ -12,18 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-
-      - name: Build web images
-        run: docker compose build web-api
-
-      - name: Export web-api image
-        run: docker save -o web-api.tar ijia/web-api
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: web-api-image
-          path: web-api.tar
-          overwrite: true
+      - uses: ./.github/actions/build-images
 
   e2e:
     runs-on: ubuntu-22.04
